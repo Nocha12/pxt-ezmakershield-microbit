@@ -37,11 +37,12 @@ const groupIcons=ns.groupIcons||[];
 check(groups.length>0&&groupIcons.length===groups.length,'Namespace groups need one icon each');
 check(groupIcons.every(icon=>typeof icon==='string'&&icon.length>0),'Empty group icon');
 // MakeCode draws group icons with its own subset "Icons" font, which lacks many Font Awesome 4 glyphs
-// (e.g.  circle-thin and  tachometer draw as blank). Only glyphs measured with a non-zero width
+// (e.g. \uf1db circle-thin and \uf0e4 tachometer draw as blank). Only glyphs measured with a non-zero width
 // in that font (canvas measureText, micro:bit editor v9.1.2, 2026-11-29) are allowed.
-const drawnIcons=new Set(['','','','','','','','','','',
-    '','','','','','','','','','','','','',
-    '','','','','']);
+const drawnIcons=new Set(['\uf1e6','\uf0eb','\uf130','\uf0e7','\uf0c2','\uf2c9','\uf043','\uf111','\uf0d0','\uf1d8',
+    '\uf1ce','\uf192','\uf0c8','\uf140','\uf00a','\uf0ce','\uf0c9','\uf2db','\uf1b2','\uf185','\uf186','\uf005','\uf069',
+    '\uf1fe','\uf200','\uf201','\uf080','\uf012']);
+check(drawnIcons.has(ns.icon),'Namespace icon \\u'+String(ns.icon).codePointAt(0).toString(16)+' is not in the MakeCode Icons font (draws blank)');
 for(const [i,icon] of groupIcons.entries())check(drawnIcons.has(icon),groups[i]+': group icon \\u'+icon.codePointAt(0).toString(16)+' is not in the MakeCode Icons font (draws blank)');
 check(new Set(groups).size===groups.length,'Duplicate group names');
 for(const group of groups)check(typeof ko['{id:group}'+group]==='string'&&ko['{id:group}'+group].length>0,group+': missing Korean group name');
