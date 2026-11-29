@@ -55,6 +55,10 @@ for(const block of info.blocks){
     if(!multiRow.has(block.qName))check(!text.split('||')[0].includes('|'),block.qName+': Korean block text must stay on one line');
     check(!/\s{2,}/.test(text),block.qName+': double space in Korean text');
 }
+// MakeCode stacks every input on its own row when a block has 4+ parameters and no inlineInputMode
+// (pxtblocks/loader.ts), which made the NeoPixel blocks tall and ragged.
+for(const block of info.blocks.filter(b=>b.parameters.length>=4))
+    check(block.attributes.inlineInputMode==='inline',block.qName+': 4+ inputs need inlineInputMode=inline');
 // Color rows of the bar/ring blocks: title row, then at most 7 color inputs per row.
 for(const qName of multiRow){
     const block=info.blocks.find(b=>b.qName===qName);

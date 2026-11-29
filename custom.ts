@@ -717,6 +717,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-pixel-color
     //% blockId="EZMAKER_neopixel_set_pixel_color"
+    //% inlineInputMode=inline
     //% block="%npType neopixel %pin LED %index color %color"
     //% color.shadow="colorNumberPicker" color.defl=0x0000FF
     //% pin.fieldEditor="gridpicker"
@@ -880,6 +881,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/show-neopixel-rainbow
     //% blockId="EZMAKER_neopixel_show_rainbow"
+    //% inlineInputMode=inline
     //% block="%npType neopixel %pin rainbow from %startHue to %endHue"
     //% startHue.min=1 startHue.max=360 startHue.defl=1
     //% endHue.min=1 endHue.max=360 endHue.defl=360
@@ -951,6 +953,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/show-neopixel-bar-graph
     //% blockId="EZMAKER_neopixel_show_bar_graph"
+    //% inlineInputMode=inline
     //% block="%npType neopixel %pin bar graph %value of %high"
     //% high.defl=255
     //% pin.fieldEditor="gridpicker"
