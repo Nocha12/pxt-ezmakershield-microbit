@@ -79,7 +79,7 @@ enum EZMakerNeoPixelType {
 //% weight=100 color="#1E5AA8" icon="\uf2db" block="ezmaker"
 //% subcategories='["Analog","Digital","I2C","NeoPixel","Data Transmission"]'
 //% groups='["DIY-A","DIY-B","Light","Sound","Voltage","Gas","Temperature","Temperature & Humidity","Pressure","Basic","Bar & Ring","Effects","Send"]'
-//% groupIcons='["\uf1e6","\uf1e6","\uf0eb","\uf130","\uf0e7","\uf0c2","\uf2c9","\uf043","\uf0e4","\uf111","\uf1db","\uf0d0","\uf1d8"]'
+//% groupIcons='["\uf1e6","\uf1e6","\uf0eb","\uf130","\uf0e7","\uf0c2","\uf2c9","\uf043","\uf201","\uf111","\uf1ce","\uf0d0","\uf1d8"]'
 namespace ezmaker {
 
     let sensorDataSerialInitialized = false;
