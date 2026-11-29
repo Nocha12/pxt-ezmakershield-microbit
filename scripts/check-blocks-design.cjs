@@ -47,26 +47,16 @@ check(allColors.size===rows.size,'Each subcategory must have its own color');
 
 // 3. Korean block text.
 const params=text=>(text.split('||')[0].match(/%\w+/g)||[]).concat((text.split('||')[1]||'').match(/%\w+/g)||[]).sort();
-const multiRow=new Set(['ezmaker.setNeoPixelBar','ezmaker.setNeoPixelRing']);
 for(const block of info.blocks){
     const text=ko[block.qName+'|block'];
     check(typeof text==='string',block.qName+': missing Korean block text');
     check(JSON.stringify(params(text))===JSON.stringify(params(block.attributes.block)),block.qName+': Korean inputs differ from English');
-    if(!multiRow.has(block.qName))check(!text.split('||')[0].includes('|'),block.qName+': Korean block text must stay on one line');
+    // `|` only adds a dummy input; inline blocks do not start a new row there, so it is never a real line break.
+    for(const t of [text,block.attributes.block])check(!t.split('||')[0].includes('|'),block.qName+': no | separators in block text');
     check(!/\s{2,}/.test(text),block.qName+': double space in Korean text');
 }
 // MakeCode stacks every input on its own row when a block has 4+ parameters and no inlineInputMode
 // (pxtblocks/loader.ts), which made the NeoPixel blocks tall and ragged.
 for(const block of info.blocks.filter(b=>b.parameters.length>=4))
     check(block.attributes.inlineInputMode==='inline',block.qName+': 4+ inputs need inlineInputMode=inline');
-// Color rows of the bar/ring blocks: title row, then at most 7 color inputs per row.
-for(const qName of multiRow){
-    const block=info.blocks.find(b=>b.qName===qName);
-    check(block.attributes.inlineInputMode==='inline',qName+': colors should stay inline in rows');
-    for(const text of [block.attributes.block,ko[qName+'|block']]){
-        const parts=text.split('|');
-        check(parts.length>=2,qName+': title and colors on separate rows');
-        check(parts.slice(1).every(part=>(part.match(/%c\d+/g)||[]).length<=7),qName+': too many colors on one row');
-    }
-}
 console.log(`PASS: ${checks} toolbox design and block compatibility checks (${info.blocks.length} blocks, ${rows.size} toolbox rows).`);

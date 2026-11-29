@@ -577,7 +577,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-dht11
     //% blockId="EZMAKER_dht11_read"
-    //% block="humidity sensor (DHT11) %port %dataType"
+    //% block="temperature & humidity sensor (DHT11) %port %dataType"
     //% port.fieldEditor="gridpicker" port.fieldOptions.columns=3
     //% subcategory="Digital"
     //% weight=100
@@ -790,7 +790,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-bar
     //% blockId="EZMAKER_neopixel_set_bar"
-    //% block="bar neopixel %pin colors|%c1 %c2 %c3 %c4 %c5 %c6 %c7"
+    //% block="bar neopixel %pin colors %c1 %c2 %c3 %c4 %c5 %c6 %c7"
     //% c1.shadow="colorNumberPicker" c1.defl=0xFF0000
     //% c2.shadow="colorNumberPicker" c2.defl=0xFFA500
     //% c3.shadow="colorNumberPicker" c3.defl=0xFFFF00
@@ -835,7 +835,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-ring
     //% blockId="EZMAKER_neopixel_set_ring"
-    //% block="ring neopixel %pin colors|%c1 %c2 %c3 %c4 %c5 %c6|%c7 %c8 %c9 %c10 %c11 %c12"
+    //% block="ring neopixel %pin colors %c1 %c2 %c3 %c4 %c5 %c6 %c7 %c8 %c9 %c10 %c11 %c12"
     //% c1.shadow="colorNumberPicker" c1.defl=0xFF0000
     //% c2.shadow="colorNumberPicker" c2.defl=0xFF3F00
     //% c3.shadow="colorNumberPicker" c3.defl=0xFF7F00
