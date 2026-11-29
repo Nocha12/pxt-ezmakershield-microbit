@@ -36,6 +36,13 @@ const groups=ns.groups||[];
 const groupIcons=ns.groupIcons||[];
 check(groups.length>0&&groupIcons.length===groups.length,'Namespace groups need one icon each');
 check(groupIcons.every(icon=>typeof icon==='string'&&icon.length>0),'Empty group icon');
+// MakeCode draws group icons with its own subset "Icons" font, which lacks many Font Awesome 4 glyphs
+// (e.g.  circle-thin and  tachometer draw as blank). Only glyphs measured with a non-zero width
+// in that font (canvas measureText, micro:bit editor v9.1.2, 2026-11-29) are allowed.
+const drawnIcons=new Set(['','','','','','','','','','',
+    '','','','','','','','','','','','','',
+    '','','','','']);
+for(const [i,icon] of groupIcons.entries())check(drawnIcons.has(icon),groups[i]+': group icon \\u'+icon.codePointAt(0).toString(16)+' is not in the MakeCode Icons font (draws blank)');
 check(new Set(groups).size===groups.length,'Duplicate group names');
 for(const group of groups)check(typeof ko['{id:group}'+group]==='string'&&ko['{id:group}'+group].length>0,group+': missing Korean group name');
 const rows=new Map();
