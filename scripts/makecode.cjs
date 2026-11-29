@@ -248,6 +248,15 @@ async function main() {
         const blocksInfo = ts.pxtc.getBlocksInfo(api);
         const blocks = blocksInfo.blocks.filter(block => block.qName.startsWith('ezmaker.'));
         if (blocks.length !== 27) throw new Error('Expected 27 supported extension blocks.');
+        // Toolbox design and block compatibility input for scripts/check-blocks-design.cjs.
+        const pick = attrs => Object.fromEntries(['blockId', 'block', 'color', 'subcategory', 'group', 'weight', 'blockGap',
+            'inlineInputMode', 'icon', 'groups', 'groupIcons', 'subcategories'].filter(key => attrs[key] !== undefined).map(key => [key, attrs[key]]));
+        fs.writeFileSync(path.join(stateDir, 'blocks-info.json'), JSON.stringify({
+            namespace: pick(api.byQName.ezmaker.attributes),
+            blocks: blocks.map(block => ({ qName: block.qName, retType: block.retType,
+                parameters: (block.parameters || []).map(parameter => parameter.name), attributes: pick(block.attributes) }))
+                .sort((a, b) => a.qName.localeCompare(b.qName))
+        }, null, 2) + '\n');
         if (suiteTest) {
             console.log(`PASS: root test.ts simulator compilation and ${blocks.length} extension blocks.`);
             console.log('This test program is TypeScript; no blocks conversion is required.');

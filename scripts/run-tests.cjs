@@ -10,6 +10,7 @@ const steps=[
     ['scripts/check-dht11.cjs'],
     ['scripts/check-neopixel.cjs'],
     ['scripts/makecode.cjs','check','--suite'],
+    ['scripts/check-blocks-design.cjs'],
     ['scripts/check-suite.cjs']
 ];
 const results=[];

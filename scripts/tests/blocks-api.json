@@ -1,0 +1,263 @@
+{
+  "source": "v0.0.39 (30dd677) published block API",
+  "blocks": [
+    {
+      "qName": "ezmaker.clearNeoPixel",
+      "blockId": "EZMAKER_neopixel_clear",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.enableBMP280AltitudeButtons",
+      "blockId": "EZMAKER_bmp280_altitude_buttons",
+      "retType": "void",
+      "parameters": [
+        "channel"
+      ]
+    },
+    {
+      "qName": "ezmaker.readBMP280",
+      "blockId": "EZMAKER_bmp280_read",
+      "retType": "number",
+      "parameters": [
+        "channel",
+        "dataType",
+        "seaLevelPressure"
+      ]
+    },
+    {
+      "qName": "ezmaker.readDHT11",
+      "blockId": "EZMAKER_dht11_read",
+      "retType": "number",
+      "parameters": [
+        "port",
+        "dataType"
+      ]
+    },
+    {
+      "qName": "ezmaker.readDIYARaw",
+      "blockId": "EZMAKER_diya_read_raw",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readDIYAVoltage",
+      "blockId": "EZMAKER_diya_read_voltage",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readDIYBAnalog",
+      "blockId": "EZMAKER_diyb_read_analog",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readDIYBDigital",
+      "blockId": "EZMAKER_diyb_read_digital",
+      "retType": "boolean",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readDS18B20",
+      "blockId": "EZMAKER_ds18b20_read",
+      "retType": "number",
+      "parameters": [
+        "port"
+      ]
+    },
+    {
+      "qName": "ezmaker.readLightPercentage",
+      "blockId": "EZMAKER_light_read_percentage",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readLightRaw",
+      "blockId": "EZMAKER_light_read_raw",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readMax31850",
+      "blockId": "EZMAKER_max31850_read",
+      "retType": "number",
+      "parameters": [
+        "port"
+      ]
+    },
+    {
+      "qName": "ezmaker.readMQ2",
+      "blockId": "EZMAKER_mq2_read",
+      "retType": "number",
+      "parameters": [
+        "gasType",
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readSoundPercentage",
+      "blockId": "EZMAKER_sound_read_percentage",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readSoundRaw",
+      "blockId": "EZMAKER_sound_read_raw",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.readVoltage",
+      "blockId": "EZMAKER_voltage_read",
+      "retType": "number",
+      "parameters": [
+        "pin"
+      ]
+    },
+    {
+      "qName": "ezmaker.rotateNeoPixel",
+      "blockId": "EZMAKER_neopixel_rotate",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin",
+        "offset"
+      ]
+    },
+    {
+      "qName": "ezmaker.sendSensorData",
+      "blockId": "EZMAKER_send_sensor_data",
+      "retType": "void",
+      "parameters": [
+        "values"
+      ]
+    },
+    {
+      "qName": "ezmaker.setNeoPixelBar",
+      "blockId": "EZMAKER_neopixel_set_bar",
+      "retType": "void",
+      "parameters": [
+        "pin",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7"
+      ]
+    },
+    {
+      "qName": "ezmaker.setNeoPixelBrightness",
+      "blockId": "EZMAKER_neopixel_set_brightness",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin",
+        "brightness"
+      ]
+    },
+    {
+      "qName": "ezmaker.setNeoPixelColorAll",
+      "blockId": "EZMAKER_neopixel_set_color_all",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin",
+        "color"
+      ]
+    },
+    {
+      "qName": "ezmaker.setNeoPixelPixelColor",
+      "blockId": "EZMAKER_neopixel_set_pixel_color",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin",
+        "index",
+        "color"
+      ]
+    },
+    {
+      "qName": "ezmaker.setNeoPixelRing",
+      "blockId": "EZMAKER_neopixel_set_ring",
+      "retType": "void",
+      "parameters": [
+        "pin",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12"
+      ]
+    },
+    {
+      "qName": "ezmaker.shiftNeoPixel",
+      "blockId": "EZMAKER_neopixel_shift",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin",
+        "offset"
+      ]
+    },
+    {
+      "qName": "ezmaker.showNeoPixelBarGraph",
+      "blockId": "EZMAKER_neopixel_show_bar_graph",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin",
+        "value",
+        "high"
+      ]
+    },
+    {
+      "qName": "ezmaker.showNeoPixelRainbow",
+      "blockId": "EZMAKER_neopixel_show_rainbow",
+      "retType": "void",
+      "parameters": [
+        "npType",
+        "pin",
+        "startHue",
+        "endHue"
+      ]
+    },
+    {
+      "qName": "ezmaker.writeDigitalPin",
+      "blockId": "ezmaker_write_digital",
+      "retType": "void",
+      "parameters": [
+        "pin",
+        "value"
+      ]
+    }
+  ]
+}

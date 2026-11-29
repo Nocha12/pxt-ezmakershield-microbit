@@ -73,7 +73,10 @@ enum EZMakerNeoPixelType {
     Ring = 12
 }
 
-//% weight=100 color="#FF5733" icon="\uf12e" block="ezmaker"
+//% weight=100 color="#1E5AA8" icon="\uf2db" block="ezmaker"
+//% subcategories='["Analog","Digital","I2C","NeoPixel","Data Transmission"]'
+//% groups='["DIY-A","DIY-B","Light","Sound","Voltage","Gas","Temperature","Temperature & Humidity","Pressure","Basic","Bar & Ring","Effects","Send"]'
+//% groupIcons='["\uf1e6","\uf1e6","\uf0eb","\uf130","\uf0e7","\uf0c2","\uf2c9","\uf043","\uf0e4","\uf111","\uf1db","\uf0d0","\uf1d8"]'
 namespace ezmaker {
 
     let sensorDataSerialInitialized = false;
@@ -99,9 +102,10 @@ namespace ezmaker {
     //% block="read barometric pressure sensor %dataType on channel %channel||reference pressure %seaLevelPressure hPa"
     //% seaLevelPressure.defl=1013.25
     //% expandableArgumentMode="toggle"
-    //% weight=100
-    //% color="#4527A0"
     //% subcategory="I2C"
+    //% weight=100
+    //% group="Pressure"
+    //% color="#2B8A3E"
     export function readBMP280(channel: EZMakerBMP280Channel, dataType: EZMakerBMP280DataType, seaLevelPressure: number = 1013.25): number {
         if (dataType === EZMakerBMP280DataType.Altitude
             && (channel === EZMakerBMP280Channel.Channel0 || channel === EZMakerBMP280Channel.Channel1)) {
@@ -118,9 +122,10 @@ namespace ezmaker {
     //% help=github:pxt-ezmakershield-microbit/docs/reference/enable-bmp280-altitude-buttons
     //% blockId="EZMAKER_bmp280_altitude_buttons"
     //% block="use barometric pressure sensor channel %channel relative altitude buttons A: zero B: restore"
-    //% weight=99
-    //% color="#4527A0"
     //% subcategory="I2C"
+    //% weight=99
+    //% group="Pressure"
+    //% color="#2B8A3E"
     export function enableBMP280AltitudeButtons(channel: EZMakerBMP280Channel): void {
         if (channel !== EZMakerBMP280Channel.Channel0 && channel !== EZMakerBMP280Channel.Channel1) return;
         bmp280AltitudeButtonChannel = channel;
@@ -157,9 +162,10 @@ namespace ezmaker {
     //% blockId="EZMAKER_send_sensor_data"
     //% block="send sensor data %values"
     //% values.shadow="lists_create_with"
-    //% weight=100
-    //% color="#37474F"
     //% subcategory="Data Transmission"
+    //% weight=100
+    //% group="Send"
+    //% color="#0C8599"
     export function sendSensorData(values: number[]): void {
         if (!values) return;
         // Initialize only when this block is first used; leave later serial settings alone.
@@ -180,11 +186,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/write-digital-pin
     //% blockId="ezmaker_write_digital"
-    //% block="set DIY-B digital output on %pin to %value"
+    //% block="DIY-B %pin digital output %value"
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=99
-    //% color="#455A64"
+    //% weight=93
+    //% group="DIY-B"
+    //% color="#1E5AA8"
     export function writeDigitalPin(pin: EZMakerDigitalPin, value: number): void {
         switch (<number>pin) {
             case 108: pins.digitalWritePin(DigitalPin.P8, value); break;
@@ -204,10 +211,11 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-diy-a-raw
     //% blockId="EZMAKER_diya_read_raw"
-    //% block="read DIY-A sensor raw value (0-1023) on %pin"
+    //% block="DIY-A %pin analog value (0-1023)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
     //% weight=100
-    //% color="#546E7A"
+    //% group="DIY-A"
+    //% color="#1E5AA8"
     export function readDIYARaw(pin: EZMakerAnalogPin): number {
         let p: AnalogPin;
         switch(<number>pin) {
@@ -225,10 +233,11 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-diy-a-voltage
     //% blockId="EZMAKER_diya_read_voltage"
-    //% block="read DIY-A sensor voltage (0-3.3V) on %pin"
+    //% block="DIY-A %pin voltage (0-3.3V)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
     //% weight=99
-    //% color="#546E7A"
+    //% group="DIY-A"
+    //% color="#1E5AA8"
     export function readDIYAVoltage(pin: EZMakerAnalogPin): number {
         let p: AnalogPin;
         switch(<number>pin) {
@@ -248,10 +257,11 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-diy-b-analog
     //% blockId="EZMAKER_diyb_read_analog"
-    //% block="read DIY-B sensor analog value (0-1023) on %pin"
+    //% block="DIY-B %pin analog value (0-1023)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
     //% weight=95
-    //% color="#455A64"
+    //% group="DIY-B"
+    //% color="#1E5AA8"
     export function readDIYBAnalog(pin: EZMakerAnalogPin): number {
         let p: AnalogPin;
         switch(<number>pin) {
@@ -269,10 +279,11 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-diy-b-digital
     //% blockId="EZMAKER_diyb_read_digital"
-    //% block="read DIY-B sensor digital input on %pin"
+    //% block="DIY-B %pin digital input"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
     //% weight=94
-    //% color="#455A64"
+    //% group="DIY-B"
+    //% color="#1E5AA8"
     export function readDIYBDigital(pin: EZMakerDigitalPin): boolean {
         let d: DigitalPin;
         switch (<number>pin) {
@@ -296,11 +307,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-mq2
     //% blockId="EZMAKER_mq2_read"
-    //% block="read MQ2 gas sensor %gasType (ppm) on %pin"
+    //% block="gas sensor (MQ2) %pin %gasType (ppm)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=92
-    //% color="#6A1B9A"
     //% subcategory="Analog"
+    //% weight=70
+    //% group="Gas"
+    //% color="#E67700"
     export function readMQ2(gasType: EZMakerMQ2GasType, pin: EZMakerAnalogPin): number {
         let p: AnalogPin;
         switch(<number>pin) {
@@ -354,11 +366,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-light-raw
     //% blockId="EZMAKER_light_read_raw"
-    //% block="read light sensor raw value (0-1023) on %pin"
+    //% block="light sensor %pin value (0-1023)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=85
-    //% color="#9A6700"
     //% subcategory="Analog"
+    //% weight=100
+    //% group="Light"
+    //% color="#E67700"
     export function readLightRaw(pin: EZMakerAnalogPin): number {
         let p: AnalogPin;
         switch(<number>pin) {
@@ -376,11 +389,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-light-percentage
     //% blockId="EZMAKER_light_read_percentage"
-    //% block="read light sensor percentage (0-100) on %pin"
+    //% block="light sensor %pin value (0-100)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=84
-    //% color="#9A6700"
     //% subcategory="Analog"
+    //% weight=99
+    //% group="Light"
+    //% color="#E67700"
     export function readLightPercentage(pin: EZMakerAnalogPin): number {
         let raw = readLightRaw(pin);
         let percent = (raw * 100) / 1023.0;
@@ -393,11 +407,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-sound-raw
     //% blockId="EZMAKER_sound_read_raw"
-    //% block="read sound sensor raw value (0-1023) on %pin"
+    //% block="sound sensor %pin value (0-1023)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=82
-    //% color="#1565C0"
     //% subcategory="Analog"
+    //% weight=90
+    //% group="Sound"
+    //% color="#E67700"
     export function readSoundRaw(pin: EZMakerAnalogPin): number {
         let p: AnalogPin;
         switch(<number>pin) {
@@ -415,11 +430,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-sound-percentage
     //% blockId="EZMAKER_sound_read_percentage"
-    //% block="read sound sensor percentage (0-100) on %pin"
+    //% block="sound sensor %pin value (0-100)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=81
-    //% color="#1565C0"
     //% subcategory="Analog"
+    //% weight=89
+    //% group="Sound"
+    //% color="#E67700"
     export function readSoundPercentage(pin: EZMakerAnalogPin): number {
         let raw = readSoundRaw(pin);
         let percent = (raw * 100) / 1023.0;
@@ -432,11 +448,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-voltage
     //% blockId="EZMAKER_voltage_read"
-    //% block="read voltage sensor (0-16.5V) on %pin"
+    //% block="voltage sensor %pin voltage (0-16.5V)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=60
-    //% color="#2E7D32"
     //% subcategory="Analog"
+    //% weight=80
+    //% group="Voltage"
+    //% color="#E67700"
     export function readVoltage(pin: EZMakerAnalogPin): number {
         let p: AnalogPin;
         switch(<number>pin) {
@@ -465,12 +482,13 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-max31850
     //% blockId="EZMAKER_max31850_read"
-    //% block="read high temp sensor temperature (°C) on %port"
+    //% block="high temperature sensor %port (°C)"
     //% port.fieldEditor="gridpicker" port.fieldOptions.columns=3
-    //% weight=91
     //% hiddenParts="temperature"
-    //% color="#B71C1C"
     //% subcategory="Digital"
+    //% weight=89
+    //% group="Temperature"
+    //% color="#D6336C"
     export function readMax31850(port: EZMakerDigitalPin): number {
         let p: DigitalPin;
         switch (<number>port) {
@@ -500,12 +518,13 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-ds18b20
     //% blockId="EZMAKER_ds18b20_read"
-    //% block="read DS18B20 temperature sensor (°C) on %port"
+    //% block="water temperature sensor (DS18B20) %port (°C)"
     //% port.fieldEditor="gridpicker" port.fieldOptions.columns=3
-    //% weight=80
     //% hiddenParts="temperature"
-    //% color="#00695C"
     //% subcategory="Digital"
+    //% weight=90
+    //% group="Temperature"
+    //% color="#D6336C"
     export function readDS18B20(port: EZMakerDigitalPin): number {
         // Reject invalid ports before inspecting or changing the last valid cache.
         let p: DigitalPin;
@@ -558,11 +577,12 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-dht11
     //% blockId="EZMAKER_dht11_read"
-    //% block="read DHT11 %dataType on %port"
+    //% block="humidity sensor (DHT11) %port %dataType"
     //% port.fieldEditor="gridpicker" port.fieldOptions.columns=3
-    //% weight=70
-    //% color="#AD1457"
     //% subcategory="Digital"
+    //% weight=100
+    //% group="Temperature & Humidity"
+    //% color="#D6336C"
     export function readDHT11(port: EZMakerDigitalPin, dataType: EZMakerDHT11DataType): number {
         let d: DigitalPin;
         switch (<number>port) {
@@ -674,14 +694,15 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-color-all
     //% blockId="EZMAKER_neopixel_set_color_all"
-    //% block="set %npType neopixel on %pin to %color"
+    //% block="%npType neopixel %pin color %color"
     //% color.shadow="colorNumberPicker" color.defl=0x0000FF
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=90
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=100
+    //% group="Basic"
+    //% color="#7048E8"
     export function setNeoPixelColorAll(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin, color: number): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.showColor(color);
@@ -696,14 +717,15 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-pixel-color
     //% blockId="EZMAKER_neopixel_set_pixel_color"
-    //% block="set %npType neopixel on %pin pixel at %index to %color"
+    //% block="%npType neopixel %pin LED %index color %color"
     //% color.shadow="colorNumberPicker" color.defl=0x0000FF
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=89
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=99
+    //% group="Basic"
+    //% color="#7048E8"
     export function setNeoPixelPixelColor(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin, index: number, color: number): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.setPixelColor(index, color);
@@ -718,14 +740,15 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-brightness
     //% blockId="EZMAKER_neopixel_set_brightness"
-    //% block="set %npType neopixel on %pin brightness to %brightness"
+    //% block="%npType neopixel %pin brightness %brightness"
     //% brightness.min=0 brightness.max=255
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=88
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=98
+    //% group="Basic"
+    //% color="#7048E8"
     export function setNeoPixelBrightness(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin, brightness: number): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.setBrightness(brightness);
@@ -739,13 +762,14 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/clear-neopixel
     //% blockId="EZMAKER_neopixel_clear"
-    //% block="clear %npType neopixel on %pin"
+    //% block="%npType neopixel %pin off"
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=87
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=97
+    //% group="Basic"
+    //% color="#7048E8"
     export function clearNeoPixel(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.clear();
@@ -765,8 +789,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-bar
     //% blockId="EZMAKER_neopixel_set_bar"
-    //% block="bar neopixel on %pin : %c1 %c2 %c3 %c4 %c5 %c6 %c7"
-    //% inlineInputMode=inline
+    //% block="bar neopixel %pin colors|%c1 %c2 %c3 %c4 %c5 %c6 %c7"
     //% c1.shadow="colorNumberPicker" c1.defl=0xFF0000
     //% c2.shadow="colorNumberPicker" c2.defl=0xFFA500
     //% c3.shadow="colorNumberPicker" c3.defl=0xFFFF00
@@ -775,10 +798,12 @@ namespace ezmaker {
     //% c6.shadow="colorNumberPicker" c6.defl=0x4b0082
     //% c7.shadow="colorNumberPicker" c7.defl=0x8a2be2
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=86
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=90
+    //% group="Bar & Ring"
+    //% color="#7048E8"
+    //% inlineInputMode=inline
     export function setNeoPixelBar(pin: EZMakerDigitalPin, c1: number, c2: number, c3: number, c4: number, c5: number, c6: number, c7: number): void {
         let strip = getNeoPixelStrip(pin, EZMakerNeoPixelType.Bar);
         strip.setPixelColor(0, c1);
@@ -809,8 +834,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/set-neopixel-ring
     //% blockId="EZMAKER_neopixel_set_ring"
-    //% block="ring neopixel on %pin : %c1 %c2 %c3 %c4 %c5 %c6 %c7 %c8 %c9 %c10 %c11 %c12"
-    //% inlineInputMode=inline
+    //% block="ring neopixel %pin colors|%c1 %c2 %c3 %c4 %c5 %c6|%c7 %c8 %c9 %c10 %c11 %c12"
     //% c1.shadow="colorNumberPicker" c1.defl=0xFF0000
     //% c2.shadow="colorNumberPicker" c2.defl=0xFF3F00
     //% c3.shadow="colorNumberPicker" c3.defl=0xFF7F00
@@ -824,10 +848,12 @@ namespace ezmaker {
     //% c11.shadow="colorNumberPicker" c11.defl=0x8A2BE2
     //% c12.shadow="colorNumberPicker" c12.defl=0xFF00FF
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
-    //% weight=85
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=89
+    //% group="Bar & Ring"
+    //% color="#7048E8"
+    //% inlineInputMode=inline
     export function setNeoPixelRing(pin: EZMakerDigitalPin, c1: number, c2: number, c3: number, c4: number, c5: number, c6: number, c7: number, c8: number, c9: number, c10: number, c11: number, c12: number): void {
         let strip = getNeoPixelStrip(pin, EZMakerNeoPixelType.Ring);
         strip.setPixelColor(0, c1);
@@ -854,15 +880,16 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/show-neopixel-rainbow
     //% blockId="EZMAKER_neopixel_show_rainbow"
-    //% block="show rainbow on %npType neopixel on %pin from %startHue to %endHue"
+    //% block="%npType neopixel %pin rainbow from %startHue to %endHue"
     //% startHue.min=1 startHue.max=360 startHue.defl=1
     //% endHue.min=1 endHue.max=360 endHue.defl=360
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=84
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=80
+    //% group="Effects"
+    //% color="#7048E8"
     export function showNeoPixelRainbow(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin, startHue: number = 1, endHue: number = 360): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.showRainbow(startHue, endHue);
@@ -877,14 +904,15 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/shift-neopixel
     //% blockId="EZMAKER_neopixel_shift"
-    //% block="shift %npType neopixel on %pin by %offset"
+    //% block="%npType neopixel %pin shift by %offset"
     //% offset.defl=1
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=83
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=78
+    //% group="Effects"
+    //% color="#7048E8"
     export function shiftNeoPixel(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin, offset: number = 1): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.shift(offset);
@@ -899,14 +927,15 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/rotate-neopixel
     //% blockId="EZMAKER_neopixel_rotate"
-    //% block="rotate %npType neopixel on %pin by %offset"
+    //% block="%npType neopixel %pin rotate by %offset"
     //% offset.defl=1
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=82
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=77
+    //% group="Effects"
+    //% color="#7048E8"
     export function rotateNeoPixel(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin, offset: number = 1): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.rotate(offset);
@@ -922,14 +951,15 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/show-neopixel-bar-graph
     //% blockId="EZMAKER_neopixel_show_bar_graph"
-    //% block="show bar graph on %npType neopixel on %pin of %value up to %high"
+    //% block="%npType neopixel %pin bar graph %value of %high"
     //% high.defl=255
     //% pin.fieldEditor="gridpicker"
     //% pin.fieldOptions.columns=3
-    //% weight=81
     //% hiddenParts="neopixel"
-    //% color="#00838F"
     //% subcategory="NeoPixel"
+    //% weight=79
+    //% group="Effects"
+    //% color="#7048E8"
     export function showNeoPixelBarGraph(npType: EZMakerNeoPixelType, pin: EZMakerDigitalPin, value: number, high: number = 255): void {
         let strip = getNeoPixelStrip(pin, npType);
         strip.showBarGraph(value, high);
