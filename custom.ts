@@ -73,6 +73,9 @@ enum EZMakerNeoPixelType {
     Ring = 12
 }
 
+// Block text note: MakeCode binds the %names in block text to the function parameters by position and
+// saves block fields under those names. Keep the v0.0.39 %name order (scripts/tests/blocks-api.json) so
+// saved projects open unchanged; e.g. readDHT11(port, dataType) keeps "%dataType %port", which shows port first.
 //% weight=100 color="#1E5AA8" icon="\uf2db" block="ezmaker"
 //% subcategories='["Analog","Digital","I2C","NeoPixel","Data Transmission"]'
 //% groups='["DIY-A","DIY-B","Light","Sound","Voltage","Gas","Temperature","Temperature & Humidity","Pressure","Basic","Bar & Ring","Effects","Send"]'
@@ -99,7 +102,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-bmp280
     //% blockId="EZMAKER_bmp280_read"
-    //% block="read barometric pressure sensor %dataType on channel %channel||reference pressure %seaLevelPressure hPa"
+    //% block="barometric pressure sensor channel %dataType %channel||reference pressure %seaLevelPressure hPa"
     //% seaLevelPressure.defl=1013.25
     //% expandableArgumentMode="toggle"
     //% subcategory="I2C"
@@ -307,7 +310,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-mq2
     //% blockId="EZMAKER_mq2_read"
-    //% block="gas sensor (MQ2) %pin %gasType (ppm)"
+    //% block="gas sensor (MQ2) %gasType %pin (ppm)"
     //% pin.fieldEditor="gridpicker" pin.fieldOptions.columns=3
     //% subcategory="Analog"
     //% weight=70
@@ -577,7 +580,7 @@ namespace ezmaker {
      */
     //% help=github:pxt-ezmakershield-microbit/docs/reference/read-dht11
     //% blockId="EZMAKER_dht11_read"
-    //% block="temperature & humidity sensor (DHT11) %port %dataType"
+    //% block="temperature & humidity sensor (DHT11) %dataType %port"
     //% port.fieldEditor="gridpicker" port.fieldOptions.columns=3
     //% subcategory="Digital"
     //% weight=100

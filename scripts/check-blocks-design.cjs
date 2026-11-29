@@ -14,8 +14,18 @@ function check(value,message){assert(value,message);checks++;}
 
 // 1. Compatibility with saved projects.
 const api=block=>({qName:block.qName,blockId:block.attributes.blockId,retType:block.retType,parameters:block.parameters});
-check(JSON.stringify(info.blocks.map(api))===JSON.stringify(baseline.blocks),
+check(JSON.stringify(info.blocks.map(api))===JSON.stringify(baseline.blocks.map(({blockParameters,...rest})=>rest)),
     'Block API changed (blockId/function/parameters/return type). Saved projects would break.');
+// MakeCode binds the %names of the block text to the function parameters by position and saves each block
+// field under that %name (pxtlib/blocks.ts compileInfo). Reordering %names in English or Korean text would
+// put saved values into the wrong fields, so the sequence must stay exactly as in v0.0.39.
+const names=text=>text.match(/%(\w+)/g).map(n=>n.slice(1));
+for(const block of info.blocks){
+    const expected=JSON.stringify(baseline.blocks.find(b=>b.qName===block.qName).blockParameters);
+    check(JSON.stringify(names(block.attributes.block))===expected,block.qName+': English %name order differs from v0.0.39');
+    const text=ko[block.qName+'|block'];
+    check(typeof text==='string'&&JSON.stringify(names(text))===expected,block.qName+': Korean %name order differs from v0.0.39');
+}
 
 // 2. Toolbox structure.
 const ns=info.namespace;
